@@ -1,0 +1,49 @@
+plugins {
+    id "com.android.application"
+}
+
+// numero di versione = numero della build su GitHub (così ogni APK è un aggiornamento)
+def buildNum = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
+android {
+    namespace "it.agenda.personale"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "it.agenda.personale"
+        minSdk 26
+        targetSdk 35
+        versionCode buildNum
+        versionName "23." + buildNum
+    }
+
+    // Firma sempre con la stessa chiave: gli aggiornamenti si installano sopra senza perdere i dati
+    signingConfigs {
+        agenda {
+            storeFile file("agenda.keystore")
+            storePassword "agenda2026"
+            keyAlias "agenda"
+            keyPassword "agenda2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.agenda
+        }
+        debug {
+            signingConfig signingConfigs.agenda
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.12.1"
+    implementation "androidx.core:core:1.13.1"
+}

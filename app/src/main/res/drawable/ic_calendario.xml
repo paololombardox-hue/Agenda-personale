@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- ombra -->
+    <path android:fillColor="#38000000" android:pathData="M36,34h40a4,4 0,0 1,4 4v38a4,4 0,0 1,-4 4h-40a4,4 0,0 1,-4 -4v-38a4,4 0,0 1,4 -4z" />
+    <!-- foglio -->
+    <path android:fillColor="#FFFFFF" android:pathData="M34,32h40a4,4 0,0 1,4 4v38a4,4 0,0 1,-4 4h-40a4,4 0,0 1,-4 -4v-38a4,4 0,0 1,4 -4z" />
+    <!-- testata rossa -->
+    <path android:fillColor="#E5484D" android:pathData="M34,32h40a4,4 0,0 1,4 4v8h-48v-8a4,4 0,0 1,4 -4z" />
+    <!-- anelli -->
+    <path android:fillColor="#1B2A44" android:pathData="M41,27h4v10h-4z M63,27h4v10h-4z" />
+    <!-- giorni -->
+    <path android:fillColor="#D5DEEA" android:pathData="M36,49h8v6h-8z M47,49h8v6h-8z M58,49h8v6h-8z M69,49h4v6h-4z M36,58h8v6h-8z M47,58h8v6h-8z M69,58h4v6h-4z M36,67h8v6h-8z M47,67h8v6h-8z M58,67h8v6h-8z M69,67h4v6h-4z" />
+    <path android:fillColor="#E5484D" android:pathData="M58,58h8v6h-8z" />
+</vector>
