@@ -62,9 +62,9 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         setContentView(root);
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, ins) -> {
-            Insets b = ins.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets sb = ins.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             Insets k = ins.getInsets(WindowInsetsCompat.Type.ime());
-            v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, k.bottom));
+            v.setPadding(sb.left, sb.top, sb.right, Math.max(sb.bottom, k.bottom));
             return WindowInsetsCompat.CONSUMED;
         });
         applyFullscreen();
