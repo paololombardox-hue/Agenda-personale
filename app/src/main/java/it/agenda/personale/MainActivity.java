@@ -17,9 +17,12 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import androidx.core.content.FileProvider;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -41,7 +44,7 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCb;
     private Uri camUri;
     private String saveText;
-    private boolean full = true;
+    private boolean full = false; // la barra del telefono resta visibile
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -50,9 +53,20 @@ public class MainActivity extends Activity {
         getWindow().setStatusBarColor(Color.parseColor("#05263A"));
         getWindow().setNavigationBarColor(Color.parseColor("#05263A"));
 
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false); // margini gestiti qui sotto, uguali su tutti gli Android
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#0F5E78"));
-        setContentView(web);
+        // L'app sta sotto la barra del telefono (e sopra la tastiera), anche su Android 15 dove le app vanno a bordo schermo
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#05263A"));
+        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, ins) -> {
+            Insets b = ins.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets k = ins.getInsets(WindowInsetsCompat.Type.ime());
+            v.setPadding(b.left, b.top, b.right, Math.max(b.bottom, k.bottom));
+            return WindowInsetsCompat.CONSUMED;
+        });
         applyFullscreen();
 
         loader = new WebViewAssetLoader.Builder()
@@ -90,6 +104,8 @@ public class MainActivity extends Activity {
 
     private void applyFullscreen() {
         WindowInsetsControllerCompat c = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        c.setAppearanceLightStatusBars(false);
+        c.setAppearanceLightNavigationBars(false);
         c.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
         if (full) c.hide(WindowInsetsCompat.Type.systemBars());
         else c.show(WindowInsetsCompat.Type.systemBars());
@@ -130,7 +146,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void setFullscreen(boolean on) {
-            runOnUiThread(() -> { if (full != on) { full = on; applyFullscreen(); } });
+            runOnUiThread(() -> { if (full != on) { full = on; applyFullscreen(); ViewCompat.requestApplyInsets(getWindow().getDecorView()); } });
         }
     }
 

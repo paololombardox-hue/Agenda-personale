@@ -55,8 +55,8 @@ h1 span{color:var(--ac)}
 .seg button{border:0;background:none;padding:6px 12px;border-radius:9px;color:var(--mu);font-weight:700;cursor:pointer}
 .seg button.on{background:var(--ac);color:#fff}
 main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;width:100%;padding:14px max(16px,calc((100% - 948px)/2)) 150px;scroll-behavior:smooth}
-.cols{display:grid;gap:14px}
-@media(min-width:760px){.cols{grid-template-columns:1.3fr 1fr}}
+.cols{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.cols>*,.cols>div>*{min-width:0}.cols>div{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.cols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
 .card{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.04));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:14px;box-shadow:0 12px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12);margin-bottom:14px}
 .cols>.card,.cols>div>.card{margin-bottom:0}.cols>div{display:grid;gap:14px;align-content:start}
 h2{font-size:17px;margin:0 0 10px;font-weight:800}
@@ -592,7 +592,7 @@ let S;try{S=JSON.parse(localStorage.getItem('agenda26'))}catch(e){}
 function norm(){S=S||{};S.tasks=S.tasks||[];S.shifts=S.shifts||{};S.ex=S.ex||{};S.cust=S.cust||{};
  S.set=Object.assign({slide:true,notif:false,mode:'all',pinH:hs('3803'),pinL:4,cred:null,fs:true,gcal:false,mic:0,rpHook:'',bioAuto:true,alarm:true},S.set||{});
  delete S.set.wa;S.set.cred=null;S.set.rpHook='';S.set.gcal=false;
- S.set.gs=Object.assign({em:'',url:'',key:'',on:0,last:0,err:'',cat:'priv',name:'',q:[]},S.set.gs||{});if(!S.set.gs.key)S.set.gs.key=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');S.set.gs.q=S.set.gs.q||[];delete S.set.wapp;if(S.set.gs)delete S.set.gs.waS;S.set.tg=Object.assign({chat:'',id:'',tok:'',host:'',on:0,mat:1,miss:1,add:1,last:'',meteo:1,sera:1,nq:'Vercelli',ai:1,gk:'',gm:'',ck:'',cm:''},S.set.tg||{});delete S.set.tg.news;S.set.tg.meteo=0;if(!S.set.tg.noAdd){S.set.tg.add=0;S.set.tg.noAdd=1;S.set.tg.pushAdd=1}if(S.set.tg.api!='bot'){const o=S.set.tg;Object.assign(o,{api:'bot',tok:'',id:'',host:'',bot:'',on:0,miss:1});if(!/^-?\d{5,20}$/.test(String(o.chat||'').trim()))o.chat=''}
+ S.set.gs=Object.assign({em:'',url:'',key:'',on:0,last:0,err:'',cat:'priv',name:'',q:[]},S.set.gs||{});if(!S.set.gs.key)S.set.gs.key=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');S.set.gs.q=S.set.gs.q||[];delete S.set.wapp;if(S.set.gs)delete S.set.gs.waS;S.set.tg=Object.assign({chat:'',id:'',tok:'',host:'',on:0,mat:1,miss:1,add:1,last:'',meteo:1,sera:1,nq:'Vercelli',ai:1,gk:'',gm:'',ck:'',cm:''},S.set.tg||{});if(window.AndroidApp&&!S.set.fsApk){S.set.fs=false;S.set.fsApk=1}delete S.set.tg.news;S.set.tg.meteo=0;S.set.tg.sera=0;S.set.tg.miss=0;if(!S.set.tg.noAdd){S.set.tg.add=0;S.set.tg.noAdd=1;S.set.tg.pushAdd=1}if(S.set.tg.api!='bot'){const o=S.set.tg;Object.assign(o,{api:'bot',tok:'',id:'',host:'',bot:'',on:0,miss:1});if(!/^-?\d{5,20}$/.test(String(o.chat||'').trim()))o.chat=''}
  S.prof=Object.assign({},DEFPROF,S.prof||{});S.prof.rt=Object.assign({},DEFRT,S.prof.rt||{});S.prof.sor=Object.assign({fer:0,nof:0,nfe:0},S.prof.sor||{});S.prof.fx=Object.assign({tab:0,pen:0,af:0},S.prof.fx||{});S.bk=S.bk||[];S.pays=S.pays||[];
  if(!S.prof.mig2){S.prof.lag=2;S.prof.mig2=1}if(!S.prof.mig3){S.prof.mig3=1}}
 const SH0=Object.assign({},SH);
@@ -616,7 +616,7 @@ const bT=id=>S.tasks.find(x=>x.id==String(id).split('@')[0]);
 function rT(id){const t=bT(id),k=String(id).split('@')[1];return t&&t.rep&&k?occ(t,k):t}
 function setDone(id,v){const t=bT(id),k=String(id).split('@')[1];if(!t)return;
  if(t.rep&&k){t.dd=t.dd||{};if(v==null)v=!t.dd[k];if(v)t.dd[k]=1;else delete t.dd[k];const old=addD(TD(),-60);for(const x in t.dd)if(x<old)delete t.dd[x];recPush()}
- else if(!t.rep){t.done=v==null?!t.done:v;if(t.gid)gsQueue({op:'up',lid:t.id})}}
+ else if(!t.rep){t.done=v==null?!t.done:v;if(gsOn()&&!t.ro){gsQueue({op:'up',lid:t.id});clearTimeout(gsSoon.t);gsSync()}}}
 const repTxt=t=>REP[t.rep]+(t.rep=='w'?' ('+DF[wd(D(t.date))].toLowerCase()+')':'')+(t.until?' fino al '+fmtD(t.until):'');
 const T=k=>tasksOn(k).filter(vis).sort(byH);
 const shOf=k=>mode()==='priv'?[]:(S.shifts[k]||[]);
@@ -770,22 +770,24 @@ function doPost(e) {
     if (b.rec) prop_().setProperty("TG_REC", JSON.stringify(b.rec));
     if (b.sh) prop_().setProperty("TG_SH", JSON.stringify(b.sh));
     if (b.rdAt != null) prop_().setProperty("TG_RDAT", String(b.rdAt));
-    if (b.sera) return out_({ ok: 1, tg: 8, sent: sera_() });
+    if (b.meteo) { botInvia_(meteo_()); return out_({ ok: 1, tg: 9, sent: 1 }); } // solo quando tocchi «Manda il meteo»
     if (b.tg) {
       const p = prop_(), w = b.tg, on = !!(w.on && w.chat && w.tok);
       Object.keys(p.getProperties()).forEach(function (k) { if (k.indexOf("WA_") == 0) p.deleteProperty(k); }); // via i vecchi dati WhatsApp
       p.deleteProperty("TG_ID"); p.deleteProperty("TG_HOST"); // via i vecchi dati Green API
       p.setProperty("TG_CHAT", on ? String(w.chat) : ""); p.setProperty("TG_TOK", on ? w.tok : "");
-      p.setProperty("TG_CAL", b.cal || ""); p.setProperty("TG_MAT", w.mat ? "1" : ""); p.setProperty("TG_MISS", w.miss ? "1" : "");
+      p.setProperty("TG_CAL", b.cal || ""); p.setProperty("TG_MAT", w.mat ? "1" : "");
       p.deleteProperty("TG_ADD"); p.deleteProperty("TG_LASTADD"); // niente avvisi sugli eventi aggiunti
       p.deleteProperty("TG_NEWS"); p.deleteProperty("TG_NQ"); // via le vecchie notizie
-      p.deleteProperty("TG_METEO"); // niente meteo: Telegram manda solo gli impegni p.setProperty("TG_SERA", w.sera ? "1" : ""); p.setProperty("TG_LUOGO", w.nq || "Vercelli");
+      // Telegram manda solo: resoconto del mattino + promemoria prima degli impegni. Niente sera, niente avvisi «non fatto», meteo solo a richiesta
+      p.deleteProperty("TG_METEO"); p.deleteProperty("TG_SERA"); p.deleteProperty("TG_MISS"); p.deleteProperty("SERA_INVIATA");
+      p.setProperty("TG_LUOGO", w.nq || "Vercelli");
       const bo = on && !!w.ai; p.setProperty("BOT_ON", bo ? "1" : ""); p.setProperty("GEM_KEY", bo && w.gk ? String(w.gk) : ""); p.setProperty("GEM_MOD", w.gm || ""); p.setProperty("BOT_CAT", w.cat == "work" ? "work" : "priv"); p.setProperty("CL_KEY", bo && w.ck ? String(w.ck) : ""); p.setProperty("CL_MOD", w.cm || "");
       trigger_(on);
       if (bo) botSetup_();
-      return out_({ ok: 1, tg: 8, sent: on && w.test ? tg_("✅ Agenda collegata: qui su Telegram riceverai promemoria e avvisi.") + (bo ? tg_(botHelp_()) : 0) : 0 });
+      return out_({ ok: 1, tg: 9, sent: on && w.test ? tg_("✅ Agenda collegata: qui su Telegram riceverai promemoria e avvisi.") + (bo ? tg_(botHelp_()) : 0) : 0 });
     }
-    if (!b.ops) return out_({ ok: 1, tg: 8 });
+    if (!b.ops) return out_({ ok: 1, tg: 9 });
     const c = cal_(b.cal), tz = c.getTimeZone(), res = [];
     (b.ops || []).forEach(function (o) {
       try {
@@ -807,7 +809,8 @@ function doPost(e) {
         v.setTag("agdone", o.done ? "1" : "");
         v.setTag("agrem", String(o.rem == null ? 15 : o.rem));
         v.setTag("agend", o.h && o.end && o.end > o.h ? "1" : "0");
-        if (o.h) { v.removeAllReminders(); if (o.rem >= 0) v.addPopupReminder(o.rem); }
+        if (o.h || o.done) v.removeAllReminders();
+        if (o.h && o.rem >= 0 && !o.done) v.addPopupReminder(o.rem); // fatto = nessun promemoria
         res.push({ lid: o.lid, gid: v.getId(), u: v.getLastUpdated().getTime() });
       } catch (x) { res.push({ lid: o.lid, err: String(x.message || x) }); }
     });
@@ -838,13 +841,8 @@ function trigger_(on) {
 function controllaPromemoria() {
   const p = prop_(); if (!p.getProperty("TG_CHAT")) return;
   const c = cal_(p.getProperty("TG_CAL")), tz = c.getTimeZone(), now = new Date();
-  // Alle 23:30: impegni di domani
-  if (p.getProperty("TG_SERA")) {
-    const og = f_(now, tz, "yyyy-MM-dd"), mn = +f_(now, tz, "H") * 60 + +f_(now, tz, "m");
-    if (mn >= 1410 && p.getProperty("SERA_INVIATA") != og) { p.setProperty("SERA_INVIATA", og); try { sera_(); } catch (x) { tg_("🌙 Stasera non riesco a preparare il riepilogo di domani."); } }
-  }
   c.getEvents(new Date(now.getTime() - 300000), new Date(now.getTime() + 3 * 3600000)).forEach(function (v) {
-    if (v.isAllDayEvent()) return;
+    if (v.isAllDayEvent() || v.getTag("agdone") == "1") return; // già fatto: nessun promemoria
     const st = v.getStartTime(); if (st.getTime() < now.getTime() - 300000) return;
     const tag = v.getTag("agrem"); let m;
     if (tag !== null && tag !== "") m = +tag; else { const r = v.getPopupReminders(); m = r.length ? Math.max.apply(null, r) : 15; }
@@ -861,22 +859,6 @@ function controllaPromemoria() {
       p.setProperty("sr" + k, r.oggi);
       tg_("⏰ " + r.t + "\\n🕒 Ore " + r.h + " · 🔁 si ripete" + (r.n ? "\\n📝 " + r.n : "") + "\\n\\nQuando l'hai fatto, spuntalo nell'Agenda.");
     }
-    const sc = r.e && r.e > r.h ? Utilities.parseDate(r.oggi + " " + r.e, tz, "yyyy-MM-dd HH:mm").getTime() : st + 30 * 60000;
-    if (p.getProperty("TG_MISS") && t >= sc && t < sc + 3600000 && !p.getProperty("sq" + k)) {
-      p.setProperty("sq" + k, r.oggi);
-      tg_("⚠️ ATTENZIONE: non l'hai ancora spuntato\\n\\n📌 " + r.t + "\\n🕒 Era per le " + r.h + " di oggi\\n\\nSe l'hai fatto, spuntalo nell'Agenda.");
-    }
-  });
-  // Scadenza passata e non spuntato: alla fine (se c'è) oppure all'orario dell'impegno
-  if (p.getProperty("TG_MISS")) c.getEvents(new Date(now.getTime() - 4 * 3600000), new Date(now.getTime() + 60000)).forEach(function (v) {
-    if (v.isAllDayEvent() || v.isRecurringEvent()) return;
-    if (v.getTag("agdone") == "1") return;
-    const st = v.getStartTime(), sc = v.getTag("agend") === "0" ? st.getTime() : v.getEndTime().getTime();
-    if (sc > now.getTime() || sc < now.getTime() - 3600000) return;
-    const id = "sm" + v.getId() + "_" + st.getTime(); if (p.getProperty(id)) return;
-    p.setProperty(id, f_(st, tz, "yyyy-MM-dd"));
-    tg_("⚠️ ATTENZIONE: questa cosa non sei riuscita a farla\\n\\n📌 " + v.getTitle() + "\\n🕒 Era per le " + f_(new Date(sc), tz, "HH:mm") + " del " + f_(st, tz, "dd/MM") +
-      (v.getDescription() ? "\\n📝 " + v.getDescription() : "") + "\\n\\nSe invece l'hai fatta, spuntala nell'Agenda. Altrimenti spostala a un altro momento.");
   });
 }
 function riepilogoMattina() {
@@ -899,18 +881,29 @@ function oggiRic_(tz, now, giorno) {
   }).map(function (r) { r.oggi = oggi; return r; });
 }
 
+// ===== Meteo dettagliato (Open-Meteo: gratuito, senza chiave) =====
+const WMO_ = { 0: ["☀️", "Sereno"], 1: ["🌤️", "Quasi sereno"], 2: ["⛅", "Parzialmente nuvoloso"], 3: ["☁️", "Coperto"],
+  45: ["🌫️", "Nebbia"], 48: ["🌫️", "Nebbia con brina"], 51: ["🌦️", "Pioviggine debole"], 53: ["🌦️", "Pioviggine"], 55: ["🌦️", "Pioviggine intensa"],
+  56: ["🧊", "Pioviggine gelata"], 57: ["🧊", "Pioviggine gelata intensa"], 61: ["🌧️", "Pioggia debole"], 63: ["🌧️", "Pioggia"], 65: ["🌧️", "Pioggia forte"],
+  66: ["🧊", "Pioggia gelata"], 67: ["🧊", "Pioggia gelata forte"], 71: ["🌨️", "Neve debole"], 73: ["🌨️", "Neve"], 75: ["❄️", "Neve forte"], 77: ["🌨️", "Nevischio"],
+  80: ["🌦️", "Rovesci deboli"], 81: ["🌧️", "Rovesci"], 82: ["⛈️", "Rovesci violenti"], 85: ["🌨️", "Rovesci di neve"], 86: ["❄️", "Rovesci di neve forti"],
+  95: ["⛈️", "Temporale"], 96: ["⛈️", "Temporale con grandine"], 99: ["⛈️", "Temporale con grandine forte"] };
+function wm_(c) { return WMO_[c] || ["🌡️", "—"]; }
+function n_(x) { return String(Math.round((x || 0) * 10) / 10).replace(".", ","); }
+function hh_(o) { return (o < 10 ? "0" : "") + o; }
+function dir_(d) { return ["N", "NE", "E", "SE", "S", "SO", "O", "NO"][Math.round((d || 0) / 45) % 8]; }
+function json_(u) { const r = UrlFetchApp.fetch(u, { muteHttpExceptions: true }); if (r.getResponseCode() != 200) throw new Error("HTTP " + r.getResponseCode()); return JSON.parse(r.getContentText()); }
+function luogo_() {
+  const p = prop_(), q = p.getProperty("TG_LUOGO") || "Vercelli", k = "GEO_" + q.toLowerCase();
+  const s = p.getProperty(k); if (s) return JSON.parse(s);
+  const r = json_("https://geocoding-api.open-meteo.com/v1/search?count=1&language=it&format=json&countryCode=IT&name=" + encodeURIComponent(q));
+  const x = r.results && r.results[0]; if (!x) throw new Error("località non trovata: " + q);
+  const g = { n: x.name, lat: x.latitude, lon: x.longitude }; p.setProperty(k, JSON.stringify(g)); return g;
+}
 function nomeGiorno_(ds) {
   const d = new Date(+ds.slice(0, 4), +ds.slice(5, 7) - 1, +ds.slice(8, 10));
   return ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"][d.getDay()] + " " + d.getDate() + " " +
     ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"][d.getMonth()];
-}
-
-// Sera alle 23:30: impegni di domani
-function sera_() {
-  const p = prop_(), c = cal_(p.getProperty("TG_CAL")), tz = c.getTimeZone(), now = new Date();
-  const dom = f_(new Date(Utilities.parseDate(f_(now, tz, "yyyy-MM-dd") + " 12:00", tz, "yyyy-MM-dd HH:mm").getTime() + 86400000), tz, "yyyy-MM-dd");
-  const a = "🌙 Buonanotte! Ecco la tua giornata di domani\\n\\n" + lista_(dom);
-  botInvia_(a); return 1;
 }
 
 // Esegui questa funzione una volta per dare il permesso al calendario
@@ -918,7 +911,7 @@ function autorizza() { Logger.log("Calendario collegato: " + CalendarApp.getDefa
 ${botSrc()}`}
 function gsGet(pr){const g=GS(),u=g.url+(g.url.includes('?')?'&':'?')+new URLSearchParams(Object.assign({k:g.key,cal:g.em},pr));return fetch(u,{redirect:'follow',cache:'no-store'}).then(r=>r.json())}
 function gsPost(b){const g=GS();return fetch(g.url,{method:'POST',redirect:'follow',body:JSON.stringify(Object.assign({k:g.key,cal:g.em},b))}).then(r=>r.json())}
-function gsQueue(op){if(!gsOn())return;const q=GS().q;if(op.op=='up'&&q.some(x=>x.op=='up'&&x.lid==op.lid))return;q.push(op);save();gsSoon()}
+function gsQueue(op){if(!gsOn())return;const q=GS().q;if(op.op=='up'&&q.some((x,i)=>x.op=='up'&&x.lid==op.lid&&!(gsBusy&&i<(gsSync.n||0))))return;q.push(op);save();gsSoon()}
 function gsSoon(){clearTimeout(gsSoon.t);gsSoon.t=setTimeout(gsSync,500)}
 const taskOp=t=>({op:'up',lid:t.id,gid:t.gid||'',t:t.title,ds:t.date,h:t.h==null?null:P(t.h)+':'+P(+t.mi||0),end:t.end||null,note:t.note||'',cat:t.cat,rem:t.rem,done:t.done?1:0});
 function gsStatus(){const g=GS();if(!gsOn())return{c:'',b:'Spento',s:'Tocca per collegare'};if(g.err)return{c:'err',b:'Errore',s:g.err};
@@ -930,7 +923,7 @@ function dedup(){const by={},drop=new Set();S.tasks.forEach(t=>{if(t.rep||t.ext)
 async function gsSync(){if(!gsOn()||gsBusy)return;const g=GS();if(!navigator.onLine){g.err='Offline: riprovo appena torna la rete';return}
  gsBusy=true;let ch=0;
  try{
-  if(g.q.length){const ops=g.q.slice(),pl=ops.map(o=>{if(o.op=='del')return o;const t=S.tasks.find(x=>x.id==o.lid);return t&&!t.ro?taskOp(t):null}).filter(Boolean);
+  if(g.q.length){const ops=g.q.slice();gsSync.n=ops.length;const pl=ops.map(o=>{if(o.op=='del')return o;const t=S.tasks.find(x=>x.id==o.lid);return t&&!t.ro?taskOp(t):null}).filter(Boolean);
    if(pl.length){const r=await gsPost({ops:pl});if(!r||!r.ok)throw new Error(r&&r.err||'Risposta non valida');
     (r.res||[]).forEach(x=>{if(x.err)return;const t=S.tasks.find(y=>y.id==x.lid);if(t&&x.gid){t.gid=x.gid;t.gu=x.u}})}
    g.q=g.q.slice(ops.length);save()}
@@ -949,7 +942,7 @@ async function gsSync(){if(!gsOn()||gsBusy)return;const g=GS();if(!navigator.onL
   const n0=S.tasks.length;S.tasks=S.tasks.filter(t=>!(t.gid&&t.date>=td&&!seen.has(t.gid)&&!pend.has(t.id)));if(S.tasks.length!=n0)ch=1;
   if(dedup())ch=1;g.last=Date.now();g.err='';if(g.q.length)gsSoon()}
  catch(x){g.err=String(x&&x.message||x)=='Failed to fetch'?'Nessuna risposta: controlla l\'indirizzo dello script e la rete':String(x&&x.message||x)}
- finally{gsBusy=false;save();const ae=document.activeElement;if(!document.body.classList.contains('locked')&&!(ae&&ae.matches&&ae.matches('input,textarea,select'))&&(ch||view=='sync'||view=='home'))render();if(ch&&curDay&&$('#ov').classList.contains('on'))openDay(curDay)}}
+ finally{gsBusy=false;gsSync.n=0;save();const ae=document.activeElement;if(!document.body.classList.contains('locked')&&!(ae&&ae.matches&&ae.matches('input,textarea,select'))&&(ch||view=='sync'||view=='home'))render();if(ch&&curDay&&$('#ov').classList.contains('on'))openDay(curDay)}}
 async function gsConnect(){const g=GS(),em=($('#gse').value||'').trim().toLowerCase(),url=($('#gsu').value||'').trim();
  if(!/^\S+@\S+\.\S+$/.test(em)){toast('Scrivi la tua email Google (es. nome@gmail.com)');return}
  if(!/^https:\/\/script\.google(usercontent)?\.com\/.+/.test(url)){toast('L\'indirizzo deve essere quello dello script (https://script.google.com/…/exec)',6000);return}
@@ -982,7 +975,7 @@ function syncPage(){const g=GS(),on=gsOn(),st=gsStatus();
  <div class="row"><span><b>3 ·</b> Cancella il testo che c'è, poi incolla lo script qui sotto (tasto <b>Copia script</b>) e salva 💾.</span></div>
  <div class="row"><span><b>4 ·</b> In alto scegli la funzione <b>autorizza</b> → <b>Esegui</b> → <b>Consenti</b>. Se compare «App non verificata»: <b>Avanzate → Vai al progetto</b>. È il tuo script, nessun altro lo vede.</span></div>
  <div class="row"><span><b>5 ·</b> <b>Esegui il deployment → Nuovo deployment</b> → ingranaggio ⚙ → <b>App web</b>. «Esegui come: <b>Me</b>», «Chi ha accesso: <b>Chiunque</b>» → <b>Esegui il deployment</b>. Copia l'<b>URL dell'app web</b> e incollalo qui sopra con la tua email.</span></div></div>
- <div class="warn" style="margin:0 0 10px"><b>Hai già collegato il calendario prima di questa versione?</b> Per le notifiche Telegram ad app chiusa, gli impegni che si ripetono 🔁, il riepilogo delle 23:30 🌙 (senza meteo) e l'assistente nel bot 🤖 aggiorna lo script una volta: incolla il nuovo testo al posto del vecchio, salva, riesegui <b>autorizza</b> (e Consenti), poi <b>Esegui il deployment → Gestisci deployment → ✏️ → Versione: Nuova versione → Esegui il deployment</b>. L'indirizzo resta lo stesso.</div><button class="btn wide" style="margin:0" data-a="gscopy">📋 Copia script</button><textarea id="gss" readonly rows="6" style="display:none;font:11px/1.35 ui-monospace,Menlo,monospace;margin-top:8px">${esc(gsScript())}</textarea>
+ <div class="warn" style="margin:0 0 10px"><b>Hai già collegato il calendario prima di questa versione?</b> Per le notifiche Telegram ad app chiusa, gli impegni che si ripetono 🔁, il resoconto del mattino ☀️, il meteo a richiesta 🌤️ e l'assistente nel bot 🤖 aggiorna lo script una volta: incolla il nuovo testo al posto del vecchio, salva, riesegui <b>autorizza</b> (e Consenti), poi <b>Esegui il deployment → Gestisci deployment → ✏️ → Versione: Nuova versione → Esegui il deployment</b>. L'indirizzo resta lo stesso.</div><button class="btn wide" style="margin:0" data-a="gscopy">📋 Copia script</button><textarea id="gss" readonly rows="6" style="display:none;font:11px/1.35 ui-monospace,Menlo,monospace;margin-top:8px">${esc(gsScript())}</textarea>
  <p class="mu" style="margin:8px 0 0">Lo script contiene una chiave segreta tua: solo questa Agenda può leggere e scrivere il tuo calendario.</p></div></details>`;
  return h}
 setInterval(()=>{if(!document.hidden&&!document.body.classList.contains('locked'))gsSync()},30000);
@@ -1016,7 +1009,7 @@ function recList(){const y=addD(TD(),-1);return S.tasks.filter(t=>t.rep).map(t=>
 /* turni dei prossimi giorni, per la lista che manda il bot */
 function shList(){const o={},td=TD();for(let i=-1;i<=14;i++){const k=addD(td,i),sc=S.shifts[k]||[];if(!sc.length)continue;const x=EX(k);o[k]=sc.map((c,j)=>{const or=(j==0&&x.o)||SH[c][1];return SH[c][0]+(or?' '+or:'')}).join(' + ')+(soDay(k)?' · +'+nf(soDay(k))+' h straord.':'')}return o}
 function recPush(){if(!srv3())return;clearTimeout(recPush.t);recPush.t=setTimeout(()=>{const b={rec:recList(),sh:shList(),rdAt:GS().rdAt||0},j=JSON.stringify(b);if(j==recPush.last)return;gsPost(b).then(r=>{if(r&&r.ok)recPush.last=j}).catch(()=>{})},800)}
-async function tgPush(test){const w=TG();if(!gsOn())return false;try{const r=await gsPost({rec:recList(),tg:{chat:tgChat(w.chat),tok:tgTok(w.tok),on:tgOn()?1:0,mat:w.mat?1:0,miss:w.miss?1:0,add:0,meteo:0,sera:w.sera?1:0,nq:w.nq||'Vercelli',ai:w.ai?1:0,gk:w.gk||'',gm:w.gm||'',ck:w.ck||'',cm:w.cm||'',cat:GS().cat||'priv',test:test?1:0},sh:shList(),rdAt:GS().rdAt||0});GS().tgV=r&&r.ok&&+r.tg||0;GS().tgS=GS().tgV>=2&&tgOn()?1:0;GS().tgOld=GS().tgV&&GS().tgV<4?1:0;if(r&&r.ok)TG().pushAdd=0}catch(e){GS().tgS=0}
+async function tgPush(test){const w=TG();if(!gsOn())return false;try{const r=await gsPost({rec:recList(),tg:{chat:tgChat(w.chat),tok:tgTok(w.tok),on:tgOn()?1:0,mat:w.mat?1:0,miss:0,add:0,meteo:0,sera:0,nq:w.nq||'Vercelli',ai:w.ai?1:0,gk:w.gk||'',gm:w.gm||'',ck:w.ck||'',cm:w.cm||'',cat:GS().cat||'priv',test:test?1:0},sh:shList(),rdAt:GS().rdAt||0});GS().tgV=r&&r.ok&&+r.tg||0;GS().tgS=GS().tgV>=2&&tgOn()?1:0;GS().tgOld=GS().tgV&&GS().tgV<4?1:0;if(r&&r.ok)TG().pushAdd=0}catch(e){GS().tgS=0}
  if(GS().tgS&&!GS().ag2){GS().ag2=1;S.tasks.filter(t=>t.gid&&!t.ro&&!t.done&&t.date>=TD()).forEach(t=>gsQueue({op:'up',lid:t.id}))}
  save();return !!GS().tgS}
 function tgRead(){const w=TG();w.tok=tgTok($('#gtk').value);w.chat=($('#tgc').value||'').trim();return w}
@@ -1031,20 +1024,19 @@ async function tgFind(){const w=tgRead();if(!tgOk(w.tok)){toast('Prima incolla i
 async function tgSave(){const w=tgRead();
  if(!tgOk(w.tok)){toast('Il token del bot non è valido: copialo intero da @BotFather (es. 123456789:AAH…)',7000);return}
  if(!tgChat(w.chat)){toast('Manca il tuo chat ID: premi «Avvia» nel bot e poi tocca «Trova il mio chat ID»',7000);return}
- Object.assign(w,{ai:$('#tgai').checked?1:0,gk:($('#tggk').value||'').trim(),ck:($('#tgck').value||'').trim(),cm:($('#tgcm').value||'').trim(),gm:($('#tggm').value||'').trim(),mat:$('#tgm').checked?1:0,miss:$('#tgms').checked?1:0,meteo:0,sera:$('#tgs').checked?1:0,nq:($('#tgq').value||'').trim()||'Vercelli',on:1});save();toast('Invio messaggio di prova…');
+ Object.assign(w,{ai:$('#tgai').checked?1:0,gk:($('#tggk').value||'').trim(),ck:($('#tgck').value||'').trim(),cm:($('#tgcm').value||'').trim(),gm:($('#tggm').value||'').trim(),mat:$('#tgm').checked?1:0,miss:0,meteo:0,sera:0,nq:($('#tgq').value||'').trim()||'Vercelli',on:1});save();toast('Invio messaggio di prova…');
  const srv=await tgPush(1);let ok=srv;if(!srv){tgSend.err='';ok=await tgSend('✅ Agenda collegata: da ora promemoria e avvisi arrivano qui su Telegram.')}
  if(!ok){w.on=0;save();render();toast('❌ Prova non riuscita: '+(tgSend.err||'controlla token e chat ID'),8000);return}render();
  toast(srv?'✅ Fatto: le notifiche partono da sole, anche ad app chiusa. Controlla Telegram.':'✅ Messaggio di prova inviato su Telegram. '+(gsOn()?'Per riceverle anche ad app chiusa aggiorna lo script del calendario.':'Partono quando l\'app è aperta: collega il calendario per riceverle anche ad app chiusa.'),8000)}
 async function tgOff(){TG().on=0;save();await tgPush(0);GS().tgS=0;save();render();toast('Notifiche Telegram spente')}
 function tgCard(){const w=TG(),on=tgOn(),ss=gsOn()&&GS().tgS;
  return `<div class="card"><h2>✈️ Notifiche su Telegram</h2>
- <div class="gsbox ${on?'ok':''}"><i class="gsd ${on?'ok':''}"></i><div><b>${on?'Attivo · '+(w.bot?'@'+esc(w.bot):'bot Telegram'):'Spento'}</b><small>${on?(ss?'Partono da sole, anche ad app chiusa':'Partono quando l\'app è aperta · '+(gsOn()?'aggiorna lo script del calendario per riceverle sempre':'collega il calendario per riceverle anche ad app chiusa')):'Il tuo bot ti scrive come una persona: promemoria, cose non fatte e lista della giornata'}</small></div></div>
+ <div class="gsbox ${on?'ok':''}"><i class="gsd ${on?'ok':''}"></i><div><b>${on?'Attivo · '+(w.bot?'@'+esc(w.bot):'bot Telegram'):'Spento'}</b><small>${on?(ss?'Partono da sole, anche ad app chiusa':'Partono quando l\'app è aperta · '+(gsOn()?'aggiorna lo script del calendario per riceverle sempre':'collega il calendario per riceverle anche ad app chiusa')):'Il tuo bot ti scrive come una persona: il resoconto del mattino e i promemoria prima degli impegni'}</small></div></div>
  <label>Token del bot (da @BotFather)</label><input id="gtk" type="password" value="${esc(w.tok)}" placeholder="123456789:AAH…" autocomplete="off">
  <label>Il tuo chat ID</label><div style="display:flex;gap:8px"><input id="tgc" inputmode="numeric" style="flex:1" value="${esc(w.chat)}" placeholder="Automatico"><button class="btn g2" style="padding:8px 12px;white-space:nowrap" data-a="tgfind">🔎 Trova il mio chat ID</button></div>
- <label class="ckl"><input type="checkbox" id="tgms" ${w.miss?'checked':''}>⚠️ Avvisami se a scadenza non ho spuntato una cosa</label>
- <label class="ckl"><input type="checkbox" id="tgm" ${w.mat?'checked':''}>Ogni mattina mandami la lista delle cose da fare</label>
- <label class="ckl"><input type="checkbox" id="tgs" ${w.sera?'checked':''}>🌙 Alle 23:30 mandami gli impegni di domani</label>
- <label>La tua città (per le ricerche di Claude)</label><input id="tgq" value="${esc(w.nq||'Vercelli')}" placeholder="Vercelli">
+ <label class="ckl"><input type="checkbox" id="tgm" ${w.mat?'checked':''}>☀️ Ogni mattina alle 7 mandami il resoconto della giornata</label>
+ <p class="mu" style="margin:0 0 10px">⏰ Prima di ogni impegno ti arriva il promemoria, con l'anticipo che scegli nell'impegno. Le cose che hai già spuntato come fatte non ti arrivano. La sera non ti arriva niente; il meteo solo quando tocchi «🌤️ Manda il meteo».</p>
+ <label>La tua città (per il meteo e le ricerche di Claude)</label><input id="tgq" value="${esc(w.nq||'Vercelli')}" placeholder="Vercelli">
  <div class="pgr" style="border-color:#229ED9;margin-top:4px"><h4>🤖 Assistente nel bot</h4>
  <label class="ckl" style="margin-top:0"><input type="checkbox" id="tgai" ${w.ai?'checked':''}>Il bot capisce i miei messaggi: segna impegni, spunta le cose fatte, manda la lista quando la chiedo</label>
  <label>Chiave API di Claude (per avere Claude nel bot)</label><input id="tgck" type="password" value="${esc(w.ck||'')}" placeholder="sk-ant-…" autocomplete="off">
@@ -1064,9 +1056,9 @@ function tgCard(){const w=TG(),on=tgOn(),ss=gsOn()&&GS().tgS;
  <div class="row"><span><b>Chiave Gemini ·</b> apri <b>aistudio.google.com/apikey</b> con il tuo account Google → <b>Crea chiave API</b> → copiala e incollala qui sopra → <b>Salva e invia prova</b>. È gratuita.</span></div></div>
  <label>Modello Claude (lascia vuoto se non sai)</label><input id="tgcm" value="${esc(w.cm||'')}" placeholder="claude-sonnet-5-5">
  <label>Modello Gemini (lascia vuoto se non sai)</label><input id="tggm" value="${esc(w.gm||'')}" placeholder="gemini-flash-latest"></div></details></div>
- ${on&&w.sera&&gsOn()&&GS().tgV&&GS().tgV<8?'<div class="warn">🌙 Il messaggio delle 23:30 contiene ancora il meteo finché non aggiorni lo script del calendario: Altro → Calendario Samsung → 📋 Copia script, incollalo al posto del vecchio, poi nuova versione del deployment e «Salva e invia prova».</div>':''}
+ ${on&&gsOn()&&GS().tgV&&GS().tgV<9?'<div class="warn">⚠️ Lo script del calendario è vecchio: finché non lo aggiorni ti arrivano ancora il messaggio della sera e gli avvisi «non l\'hai fatto». Altro → Calendario Samsung → 📋 Copia script, incollalo al posto del vecchio, poi nuova versione del deployment e «Salva e invia prova».</div>':''}
  <div style="display:flex;gap:8px"><button class="btn" style="flex:1" data-a="tgsave">${on?'Salva e invia prova':'✓ Attiva e invia prova'}</button>${on?'<button class="btn rd" data-a="tgoff">Spegni</button>':''}</div>
- ${on&&gsOn()&&GS().tgV>=4?'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn g2" style="flex:1" data-a="tgsera">🌙 Prova riepilogo sera</button></div>':''}
+ ${on&&gsOn()&&GS().tgV>=4?'<div style="display:flex;gap:8px;margin-top:10px"><button class="btn g2" style="flex:1" data-a="tgmeteo">🌤️ Manda il meteo</button></div>':''}
  <details class="zd" style="margin:12px 0 0" ${on?'':'open'}><summary><span>Come creare il tuo bot (2 minuti)</span><b></b></summary><div class="zb"><div class="vres" style="margin:4px 0 8px">
  <div class="row"><span><b>1 ·</b> Su Telegram cerca <b>@BotFather</b> (quello con la spunta blu) → <b>Avvia</b> → scrivi <b>/newbot</b>.</span></div>
  <div class="row"><span><b>2 ·</b> Scegli un nome (es. <b>Agenda</b>) e poi un nome utente che finisce con <b>bot</b> (es. <b>agenda_tuonome_bot</b>).</span></div>
@@ -1079,7 +1071,7 @@ function tgCard(){const w=TG(),on=tgOn(),ss=gsOn()&&GS().tgS;
 /* ===== 🤖 Assistente nel bot Telegram =====
  Queste funzioni NON girano nell'app: vengono copiate dentro lo script Google (botSrc) e girano lì,
  così il bot risponde anche ad app chiusa. Capiscono messaggi scritti e vocali (i vocali con Gemini). */
-function botSrc(){return '\n// ===== 🤖 Assistente nel bot Telegram: capisce messaggi scritti e vocali =====\n'+[botPoll,botSetup_,botMsg_,botInvia_,botStato_,botFile_,botAdd_,botDow_,botYmd_,botDs_,botCtx_,botRd_,botRdAdd_,botRecDone_,lista_,botNorm_,botTok_,botQuando_,botTitolo_,botRegole_,botTrova_,botQuandoTxt_,botCrea_,botEsegui_,botGemini_,botHelp_,botClaude_,botAnthropic_,botTool_,botTrascrivi_].map(f=>f.toString()).join('\n\n')+'\n'}
+function botSrc(){return '\n// ===== 🤖 Assistente nel bot Telegram: capisce messaggi scritti e vocali =====\n'+[botPoll,botSetup_,botMsg_,botInvia_,botStato_,botFile_,botAdd_,botDow_,botYmd_,botDs_,botCtx_,botRd_,botRdAdd_,botRecDone_,lista_,botNorm_,botTok_,botQuando_,botTitolo_,botRegole_,botTrova_,botQuandoTxt_,botCrea_,botEsegui_,botGemini_,botHelp_,botClaude_,botAnthropic_,botTool_,botTrascrivi_,meteo_].map(f=>f.toString()).join('\n\n')+'\n'}
 
 // Ogni minuto legge i messaggi nuovi che hai scritto al bot
 function botPoll(){
@@ -1118,7 +1110,7 @@ function botMsg_(m){
   if(/^\/(start|aiuto|help)/i.test(txt)){botInvia_(botHelp_());return}
   if(/^\/oggi/i.test(txt))txt="impegni di oggi";
   if(/^\/domani/i.test(txt))txt="impegni di domani";
-  if(/^\/meteo/i.test(txt)){botInvia_("🌤️ Il meteo è disattivato: qui ti mando solo i tuoi impegni. Scrivi /oggi per la lista.");return}
+  if(/^\/meteo/i.test(txt)){botInvia_("🌤️ Il meteo te lo mando solo quando tocchi «Manda il meteo» nell'Agenda. Scrivi /oggi per la lista degli impegni.");return}
   if(vf){
     if(!gk){botInvia_("🎤 Per capire i vocali mi serve la chiave gratuita di Gemini.\nAggiungila nell'Agenda: Altro → Notifiche su Telegram → Assistente nel bot.\n\nIntanto puoi scrivermi 🙂");return}
     if((vf.duration||0)>180||(vf.file_size||0)>8e6){botInvia_("🎤 Il vocale è troppo lungo: massimo 3 minuti.");return}
@@ -1319,7 +1311,7 @@ function botEsegui_(a,ctx){
   const i=f.i,qd=botQuandoTxt_(i,ctx);
   if(tipo=="fatto"||tipo=="da_fare"){
     const v=tipo=="fatto",era=i.fatto;
-    if(i.k=="e"){if(i.rip)return "🔁 «"+i.t+"» è un evento ripetuto del calendario: spuntalo nell'Agenda.";i.v.setTag("agdone",v?"1":"")}
+    if(i.k=="e"){if(i.rip)return "🔁 «"+i.t+"» è un evento ripetuto del calendario: spuntalo nell'Agenda.";i.v.setTag("agdone",v?"1":"");if(!i.v.isAllDayEvent()){i.v.removeAllReminders();const rm=+(i.v.getTag("agrem")||15);if(!v&&rm>=0)i.v.addPopupReminder(rm)}}
     else{if(!i.id)return "🔁 Per spuntare dal bot le cose che si ripetono, apri una volta l'Agenda aggiornata e poi riprova.";botRdAdd_(i.id,i.day,v)}
     i.fatto=v;
     const rest=ctx.it.filter(function(x){return x.day==ctx.oggi&&!x.fatto}).length;
@@ -1476,6 +1468,74 @@ function botTrascrivi_(audio,key){
   return ((((j.candidates||[])[0]||{}).content||{}).parts||[]).map(function(x){return x.text||""}).join("").replace(/^["«\s]+|["»\s]+$/g,"").trim();
 }
 
+// ----- Meteo molto dettagliato, ora per ora (Open-Meteo, gratuito) -----
+// giorno = "aaaa-mm-gg" (oggi se vuoto)
+function meteo_(giorno){
+  const L=luogo_(),tz="Europe/Rome",now=new Date(),oggiR=f_(now,tz,"yyyy-MM-dd"),ds=giorno||oggiR;
+  const j=json_("https://api.open-meteo.com/v1/forecast?latitude="+L.lat+"&longitude="+L.lon+"&timezone=Europe%2FRome&forecast_days=3"+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,daylight_duration,precipitation_sum,precipitation_hours,precipitation_probability_max,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,uv_index_max"+
+    "&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation_probability,precipitation,snowfall,weather_code,cloud_cover,visibility,wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl");
+  const d=j.daily,h=j.hourly,i=d.time.indexOf(ds);
+  if(i<0)return "🌤️ Non ho il meteo di "+nomeGiorno_(ds)+".";
+  const da=ds==oggiR?+f_(now,tz,"H"):0,H=[];
+  h.time.forEach(function(t,k){const o=+t.slice(11,13);if(t.slice(0,10)!=ds||o<da)return;
+    H.push({o:o,t:h.temperature_2m[k],a:h.apparent_temperature[k],u:h.relative_humidity_2m[k]||0,dp:h.dew_point_2m[k],pp:h.precipitation_probability[k]||0,mm:h.precipitation[k]||0,sn:h.snowfall[k]||0,
+      c:h.weather_code[k],nu:h.cloud_cover[k]||0,v:h.visibility[k],w:h.wind_speed_10m[k]||0,g:h.wind_gusts_10m[k]||0,wd:h.wind_direction_10m[k],pr:h.pressure_msl[k]||0})});
+  if(!H.length)return "🌤️ Per oggi non ci sono più ore da mostrare.";
+  const media=function(f){return H.reduce(function(s,x){return s+x[f]},0)/H.length};
+  const max=function(f){return H.reduce(function(a,x){return x[f]>a[f]?x:a},H[0])},min=function(f){return H.reduce(function(a,x){return x[f]<a[f]?x:a},H[0])};
+  const bar=function(v,top,pieno){const n=Math.max(0,Math.min(5,Math.round(v/top*5)));return new Array(n+1).join(pieno)+new Array(6-n).join("⬜")};
+  const fasce=function(f){const R=[];let s=null;H.forEach(function(x){if(f(x)){if(!s)s={a:x.o,b:x.o,L:[x]};else{s.b=x.o;s.L.push(x)}}else if(s){R.push(s);s=null}});if(s)R.push(s);return R};
+  const ft=function(s){return s.a==s.b?"verso le "+hh_(s.a):"dalle "+hh_(s.a)+" alle "+hh_((s.b+1)%24)};
+  const pioggia=function(x){if(x.sn>0)return "❄️ neve "+n_(x.sn)+" cm";if(x.mm<0.1)return x.pp>=40?"possibile":"asciutto";return x.mm<0.5?"gocce":x.mm<2?"debole":x.mm<6?"moderata":x.mm<15?"forte":"molto forte"};
+  const vento=function(w){return w<6?"calmo":w<12?"leggero":w<20?"debole":w<29?"moderato":w<39?"teso":w<50?"forte":"molto forte"};
+  const umido=function(x){return x.u<40?"secca":x.u<60?"normale":x.u<80?"umida":"molto umida"};
+  const bagnato=function(x){return x.mm>=0.1||x.pp>=50||x.sn>0};
+  const W=wm_(d.weather_code[i]),dl=(d.daylight_duration[i]||0)/60,pmax=d.precipitation_probability_max[i]||0,psum=d.precipitation_sum[i]||0;
+  let s=(ds==oggiR?"🌤️ METEO DI OGGI · ":d.time[1]==ds?"🌙 METEO DI DOMANI · ":"🌤️ METEO · ")+L.n.toUpperCase()+"\n📅 "+nomeGiorno_(ds)+(da?" · dalle "+hh_(da)+" in poi":"")+"\n\n"+
+    W[0]+" "+W[1]+"\n"+
+    "🌡️ Minima "+n_(d.temperature_2m_min[i])+"° · Massima "+n_(d.temperature_2m_max[i])+"°\n"+
+    "🤔 Percepita da "+n_(d.apparent_temperature_min[i])+"° a "+n_(d.apparent_temperature_max[i])+"°\n"+
+    "☔ Pioggia: "+pmax+"% · "+n_(psum)+" mm"+(d.precipitation_hours[i]?" in "+n_(d.precipitation_hours[i])+" h":"")+((d.snowfall_sum[i]||0)>0?" · ❄️ neve "+n_(d.snowfall_sum[i])+" cm":"")+"\n"+
+    "💨 Vento fino a "+Math.round(d.wind_speed_10m_max[i]||0)+" km/h da "+dir_(d.wind_direction_10m_dominant[i])+" · raffiche "+Math.round(d.wind_gusts_10m_max[i]||0)+" km/h\n"+
+    "💦 Umidità dal "+Math.round(min("u").u)+"% al "+Math.round(max("u").u)+"% · ☁️ Nuvole "+Math.round(media("nu"))+"%\n"+
+    "🧭 Pressione "+Math.round(media("pr"))+" hPa · 🔆 UV max "+n_(d.uv_index_max[i])+"\n"+
+    "🌅 Alba "+d.sunrise[i].slice(11,16)+" · 🌇 Tramonto "+d.sunset[i].slice(11,16)+" · luce "+Math.floor(dl/60)+" h "+Math.round(dl%60)+" min\n";
+  try{
+    const q=json_("https://air-quality-api.open-meteo.com/v1/air-quality?latitude="+L.lat+"&longitude="+L.lon+"&timezone=Europe%2FRome&forecast_days=3&hourly=pm10,pm2_5");
+    const A=[];q.hourly.time.forEach(function(t,k){if(t.slice(0,10)==ds&&q.hourly.pm10[k]!=null)A.push({a:q.hourly.pm10[k],b:q.hourly.pm2_5[k]||0})});
+    if(A.length){const pm=A.reduce(function(x,y){return x+y.a},0)/A.length;s+="🏭 Aria: PM10 "+Math.round(pm)+" µg/m³ ("+(pm<=20?"buona":pm<=35?"discreta":pm<=50?"mediocre":"oltre il limite")+") · PM2,5 "+Math.round(A.reduce(function(x,y){return x+y.b},0)/A.length)+"\n"}
+  }catch(x){}
+  // In breve: quando piove, quando c'è vento, umidità, nebbia
+  const B=[],pr=fasce(bagnato);
+  if(pr.length){pr.forEach(function(f){const m=f.L.reduce(function(a,x){return x.mm>a.mm?x:a},f.L[0]);B.push("☔ Pioggia "+ft(f)+" · più forte verso le "+hh_(m.o)+" ("+n_(m.mm)+" mm, "+m.pp+"%)")});
+    const as=fasce(function(x){return !bagnato(x)});if(as.length)B.push("🌂 Asciutto "+as.map(ft).join(", "))}
+  else B.push("🌂 Niente pioggia"+(da?" da qui a fine giornata":"")+" (probabilità max "+max("pp").pp+"%)");
+  const vf=fasce(function(x){return x.w>=20||x.g>=40});
+  if(vf.length)vf.forEach(function(f){const m=f.L.reduce(function(a,x){return x.g>a.g?x:a},f.L[0]);B.push("💨 Vento forte "+ft(f)+" · raffiche fino a "+Math.round(m.g)+" km/h verso le "+hh_(m.o))});
+  else{const m=max("w");B.push("💨 Vento "+vento(m.w)+" tutto il giorno · al massimo "+Math.round(m.w)+" km/h verso le "+hh_(m.o))}
+  const uM=max("u"),um=min("u");B.push("💦 Umidità più alta verso le "+hh_(uM.o)+" ("+Math.round(uM.u)+"%), più bassa verso le "+hh_(um.o)+" ("+Math.round(um.u)+"%)");
+  const tM=max("t"),tm=min("t");B.push("🌡️ Più freddo verso le "+hh_(tm.o)+" ("+n_(tm.t)+"°), più caldo verso le "+hh_(tM.o)+" ("+n_(tM.t)+"°)");
+  fasce(function(x){return x.v!=null&&x.v<1000}).forEach(function(f){const m=f.L.reduce(function(a,x){return x.v<a.v?x:a},f.L[0]);B.push("🌫️ Nebbia "+ft(f)+" · visibilità fino a "+Math.round(m.v)+" m")});
+  s+="\n⏰ IN BREVE\n"+B.join("\n")+"\n";
+  s+="\n☔ PIOGGIA ORA PER ORA\nprobabilità · millimetri · intensità\n"+H.map(function(x){return hh_(x.o)+" "+bar(x.pp,100,x.sn>0?"⬛":"🟦")+" "+x.pp+"% · "+n_(x.mm)+" mm · "+pioggia(x)}).join("\n")+"\n";
+  s+="\n💨 VENTO ORA PER ORA\nvelocità · raffiche · da dove soffia\n"+H.map(function(x){return hh_(x.o)+" "+bar(x.w,50,x.w>=39||x.g>=60?"🟥":x.w>=20||x.g>=40?"🟧":"🟨")+" "+Math.round(x.w)+" km/h · raffiche "+Math.round(x.g)+" · da "+dir_(x.wd)+" · "+vento(x.w)}).join("\n")+"\n";
+  s+="\n💦 UMIDITÀ ORA PER ORA\numidità · punto di rugiada · visibilità\n"+H.map(function(x){return hh_(x.o)+" "+bar(x.u,100,"🟪")+" "+Math.round(x.u)+"% · rugiada "+Math.round(x.dp)+"° · "+umido(x)+(x.v!=null&&x.v<1000?" · 🌫️ "+Math.round(x.v)+" m":x.t-x.dp<=1.5?" · rischio condensa":"")}).join("\n")+"\n";
+  s+="\n🌡️ TEMPERATURA E CIELO ORA PER ORA\n"+H.map(function(x){return hh_(x.o)+" "+wm_(x.c)[0]+" "+Math.round(x.t)+"° (percepita "+Math.round(x.a)+"°) · nuvole "+x.nu+"% · "+wm_(x.c)[1].toLowerCase()}).join("\n")+"\n";
+  const K=[],vMin=min("v"),tMin=d.temperature_2m_min[i];
+  if(pmax>=40||psum>=1)K.push("☂️ Porta l'ombrello"+(pr.length?" "+pr.map(ft).join(" e "):""));
+  if(H.some(function(x){return x.c>=95}))K.push("⛈️ Possibili temporali");
+  if(H.some(function(x){return x.sn>0}))K.push("❄️ Neve prevista: attenzione alla guida");
+  if(tMin<=2)K.push("🧊 Minima di "+n_(tMin)+"°: possibile ghiaccio o brina sulla strada");
+  if(vMin.v!=null&&vMin.v<1000)K.push("🌫️ Nebbia: visibilità fino a "+Math.round(vMin.v)+" m verso le "+hh_(vMin.o)+", guida con prudenza");
+  if((d.wind_gusts_10m_max[i]||0)>=50)K.push("💨 Raffiche forti fino a "+Math.round(d.wind_gusts_10m_max[i])+" km/h");
+  if((d.uv_index_max[i]||0)>=6)K.push("🧴 UV alto: metti la crema solare");
+  if(d.temperature_2m_max[i]>=32)K.push("🥵 Caldo forte: bevi spesso");
+  if(d.apparent_temperature_min[i]<=5)K.push("🧥 Vestiti pesante, soprattutto presto la mattina e la sera");
+  if(K.length)s+="\n💡 CONSIGLI\n"+K.join("\n");
+  return s;
+}
+
 /* ===== installazione ===== */
 function openInst(){curDay=null;sheet(`<div class="shd"><h2>📲 Installa come app</h2><button class="btn g2" data-a="x">✕</button></div>
  ${instEv?'<button class="btn wide" style="padding:16px;font-size:17px;margin:0 0 12px" data-a="instgo">📲 Installa adesso</button>':''}
@@ -1531,7 +1591,7 @@ function home(){const d=D(sel),ws=addD(sel,-wd(d)),td=TD(),n=new Date(),hh=n.get
   h+=`<div class="dc ${x==5?'sat':x==6?'sun':''} ${hol(k)?'hol':''} ${k==sel?'sel':''} ${k==td?'today':''}" data-a="day" data-k="${k}"><small>${DN[x]}</small><b>${dd.getDate()}</b><i>${s2[0]||''}${s2.length>1?'+':''}</i><i style="color:var(--ac)">${c?'●'.repeat(Math.min(c,3)):''}</i></div>`}
  h+='<button class="nv" data-a="wk" data-v="7">›</button></div>'+shRow(sel);
  const ts=T(sel),nw=ts.filter(t=>t.cat=='work').length;h+=ts.length?`<div class="lgd2">${mode()!='priv'?`<span class="lw">💼 Lavoro ${nw}</span>`:''}${mode()!='work'?`<span class="lp">🏠 Privato ${ts.length-nw}</span>`:''}</div>`+ts.map(tkc).join(''):'<div class="empty">Nessun impegno in questa giornata</div>';
- h+=`<div class="hact"><button class="btn g2" data-a="dayv" data-k="${sel}">Dividi giornata</button><button class="btn" data-a="new">＋ Nuovo impegno</button></div><button class="btn wide" style="background:#229ED9" data-a="tgme">✈️ Invia ora su Telegram le cose da fare di oggi</button></div></div>`;
+ h+=`<div class="hact"><button class="btn g2" data-a="dayv" data-k="${sel}">Dividi giornata</button><button class="btn" data-a="new">＋ Nuovo impegno</button></div><button class="btn wide" style="background:#229ED9" data-a="tgme">✈️ Invia ora su Telegram le cose da fare di oggi</button><button class="btn wide g2" style="margin-top:8px" data-a="tgmeteo">🌤️ Manda il meteo su Telegram</button></div></div>`;
  return h+'</div>'}
 function tkc(t){const w=t.cat=='work';return `<div class="tkc ${w?'w':'p'} ${t.done?'done':''}"><button class="ck" data-a="chk" data-id="${t.id}">${t.done?'✓':''}</button><span class="tt2" data-a="tmenu" data-id="${t.id}"><b>${t.h==null?'—':P(t.h)+':'+P(+t.mi||0)}</b>${esc(t.title)}${t.rep?' 🔁':''}</span><span class="ctg">${w?'💼':'🏠'}<em> ${w?'Lavoro':'Privato'}</em></span></div>`}
 function upCard(){const td=TD();let h='',n=0;for(let i=1;i<=7&&n<30;i++){const k=addD(td,i);if(k>MAX)break;const L=T(k);if(!L.length)continue;const d=D(k);n+=L.length;
@@ -1850,7 +1910,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  case 'cdel':{const n=Object.values(S.shifts).filter(a=>a.includes(v)).length;if(!confirm('Eliminare il turno «'+SH[v][0]+'»?'+(n?' Verrà tolto da '+n+' giorni.':'')))break;delete S.cust[v];custSync();save();render();break}
  case 'mtd':setDay(clamp(TD()));render();break;
  case 'zup':{const pm=addM(yr+'-'+P(cm+1),+S.prof.lag||2);yr=+pm.slice(0,4);cm=+pm.slice(5,7)-1;view='zuppo';render();$('#app').scrollTop=0;break}
- case 'tgme':tgMe();break;case 'tgsera':toast('Preparo il riepilogo di domani…');gsPost({sera:1}).then(r=>toast(r&&r.ok&&r.sent?'✅ Inviato su Telegram':'❌ Invio non riuscito'+(r&&r.err?': '+r.err:''),6000)).catch(()=>toast('❌ Lo script non risponde',6000));break;case 'tgsave':tgSave();break;case 'tgfind':tgFind();break;case 'tgoff':tgOff();break;
+ case 'tgme':tgMe();break;case 'tgmeteo':if(!tgOn()||!gsOn()){toast('Prima attiva Telegram e il Calendario Samsung in «Altro»',6000);break}if(!(GS().tgV>=9)){toast('Aggiorna lo script del calendario per avere il meteo (Altro → Calendario Samsung → 📋 Copia script)',8000);break}toast('Preparo il meteo…');gsPost({meteo:1}).then(r=>toast(r&&r.ok&&r.sent?'✅ Meteo inviato su Telegram':'❌ Invio non riuscito'+(r&&r.err?': '+r.err:''),6000)).catch(()=>toast('❌ Lo script non risponde',6000));break;case 'tgsave':tgSave();break;case 'tgfind':tgFind();break;case 'tgoff':tgOff();break;
  case 'calc':openCalc();break;
  case 'tpm':{const i=$('#'+v);tpMode(v,i&&i.style.display=='none');break}
  case 'ph':openPh();break;case 'pay':openPay();break;case 'impok':impSave();break;case 'payok':paySave();break;case 'payre':payRead();PAY.fn=payFixNet(PAY);openPayRev();break;
@@ -1963,7 +2023,7 @@ function tick(){if(!document.body.classList.contains('locked'))slide();const now
  occNow().forEach(o=>{const t=o.bid?bT(o.bid):o;if(!t||o.done||t.rem==null||t.rem<0||(t.gid&&gsOn()))return;let f;if(t.sn)f=t.sn;else{if(t.rep?t.nfk==o.date:t.nf)return;const h=o.h==null?8:o.h,rm=o.h==null?0:t.rem;f=D(o.date).getTime()+h*36e5+(o.h==null?0:(+o.mi||0)*6e4)-rm*6e4}
   if(now>=f&&now<f+72e5){if(t.rep)t.nfk=o.date;else t.nf=1;t.sn=0;ch=1;fire(o)}});if(missCheck(now))ch=1;if(ch)save()}
 setInterval(()=>{const o=JSON.stringify(S.tasks.map(t=>t.date));tick();if(o!=JSON.stringify(S.tasks.map(t=>t.date))&&!$('#ov').classList.contains('on')&&!document.body.classList.contains('locked'))render()},20000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();if(!document.body.classList.contains('locked'))gsSync();if(alQ.length)showAlarm()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(gsOn()&&GS().q.length){clearTimeout(gsSoon.t);gsSync()}return}if(!document.hidden){tick();if(!document.body.classList.contains('locked'))gsSync();if(alQ.length)showAlarm()}});
 function icsExport(){const z=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),st=k=>k.replace(/-/g,''),now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Agenda//IT','CALSCALE:GREGORIAN','X-WR-CALNAME:Agenda'];let n=0;
  S.tasks.filter(t=>!t.done).forEach(t=>{n++;L.push('BEGIN:VEVENT','UID:'+t.id+'@agenda','DTSTAMP:'+now,'SUMMARY:'+z((t.cat=='work'?'💼 ':'🏠 ')+t.title));
